@@ -1,6 +1,7 @@
 """Unit tests for ClinML Studio preprocessing, models, metrics, benchmark, and CLI."""
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -40,6 +41,17 @@ class TestClinMLStudio(unittest.TestCase):
             rc = cli_main(["benchmark", "--csv", str(csv_path), "--target", target, "--format", "html", "--output", str(html_path)])
             self.assertEqual(rc, 0)
             self.assertTrue(html_path.is_file())
+
+    def test_web_studio_assets_syntax_and_security(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        for rel in ("docs/index.html", "docs/styles.css", "docs/app.js"):
+            self.assertTrue((root / rel).is_file(), f"Missing {rel}")
+        js = (root / "docs" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn(".innerHTML", js)
+        self.assertIn("UI_I18N", js)
+        self.assertIn("runSuite", js)
+        proc = subprocess.run(["node", "--check", str(root / "docs" / "app.js")], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
 
 
 if __name__ == "__main__":
