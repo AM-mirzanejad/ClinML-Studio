@@ -50,6 +50,11 @@ class TestClinMLStudio(unittest.TestCase):
         self.assertNotIn(".innerHTML", js)
         self.assertIn("UI_I18N", js)
         self.assertIn("runSuite", js)
+        self.assertIn("renderPredictor", js)
+        self.assertIn("hr_churn", js)
+        html = (root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("predictForm", html)
+        self.assertIn("btnExportScoredCsv", html)
         proc = subprocess.run(["node", "--check", str(root / "docs" / "app.js")], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
