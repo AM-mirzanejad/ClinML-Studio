@@ -3,27 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ClinML Studio — Interactive Clinical &amp; Tabular ML Benchmark</title>
+    <title>ClinML Studio — Tabular &amp; Clinical ML Benchmark, Live Predictor &amp; Explainability</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=1" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
         <span class="logo">🫀</span>
         <div>
-          <h1>ClinML Studio <span class="badge">v1.0</span></h1>
-          <p id="uiSubtitle">Stratified K-Fold CV • Multi-Model Benchmark • Permutation Explainability</p>
+          <h1>ClinML Studio <span class="badge">v1.1</span></h1>
+          <p id="uiSubtitle">No-Code Tabular ML • Live Predictor • Stratified CV • Batch CSV Scoring</p>
         </div>
       </div>
 
       <div class="toolbar">
-        <select id="datasetSelect" aria-label="Clinical Dataset">
-          <option value="heart_failure">Heart Failure (n=360)</option>
-          <option value="stroke_risk">Stroke Risk (n=320)</option>
-          <option value="diabetes_readmit">Diabetes Readmission (n=300)</option>
+        <select id="datasetSelect" aria-label="Dataset">
+          <option value="heart_failure">🫀 Heart Failure (n=360)</option>
+          <option value="stroke_risk">🧠 Stroke Risk (n=320)</option>
+          <option value="diabetes_readmit">🩸 Diabetes Readmit (n=300)</option>
+          <option value="hr_churn">💼 HR Employee Churn (n=340)</option>
+          <option value="credit_risk">💳 Credit Default Risk (n=350)</option>
+          <option value="student_success">🎓 Student Success (n=320)</option>
         </select>
         <select id="foldsSelect" aria-label="CV Folds">
           <option value="5">5-Fold CV</option>
@@ -31,6 +34,7 @@
           <option value="10">10-Fold CV</option>
         </select>
         <label class="btn" style="cursor:pointer;"><span id="uiUploadCsv">📂 Upload CSV</span><input id="csvInput" type="file" accept=".csv" hidden /></label>
+        <button class="btn" id="btnDownloadCsv" type="button">⬇ Sample CSV</button>
         <select id="targetSelect" aria-label="Target Column" hidden></select>
         <button class="btn primary" id="btnRunBench" type="button">▶ Run Benchmark</button>
         <span class="sep"></span>
@@ -38,6 +42,7 @@
           <option value="en">English (LTR)</option>
           <option value="fa">فارسی (RTL)</option>
         </select>
+        <button class="btn" id="btnExportScoredCsv" type="button">Scored CSV</button>
         <button class="btn" id="btnExportJson" type="button">JSON</button>
         <button class="btn" id="btnExportMd" type="button">Markdown</button>
       </div>
@@ -49,6 +54,32 @@
         <article class="kpi-card"><span class="kpi-lbl" id="lblAuc">Best ROC-AUC</span><strong id="kpiAuc">—</strong></article>
         <article class="kpi-card"><span class="kpi-lbl" id="lblSamples">Samples &amp; Features</span><strong id="kpiShape">—</strong></article>
         <article class="kpi-card"><span class="kpi-lbl" id="lblPrevalence">Positive Class Rate</span><strong id="kpiRate">—</strong></article>
+      </section>
+
+      <section class="panel insight-panel">
+        <div class="panel-head">
+          <h2 id="hInsights">💡 Plain-Language Insights &amp; Data Health</h2>
+          <span class="pill" id="qualityBadge">—</span>
+        </div>
+        <ul id="insightsList" class="insights-list"></ul>
+      </section>
+
+      <!-- LIVE SINGLE-ROW WHAT-IF PREDICTOR -->
+      <section class="panel highlight-panel">
+        <div class="panel-head">
+          <h2 id="hPredictor">🔮 Live What-If Predictor (Test Any New Case)</h2>
+          <span class="hint" id="predictorModelHint">—</span>
+        </div>
+        <div class="predictor-layout">
+          <div id="predictForm" class="predict-form"></div>
+          <div class="predict-result-box">
+            <span class="kpi-lbl" id="lblPredProb">Predicted Positive Probability</span>
+            <strong id="predictProb" class="predict-prob">—</strong>
+            <div class="gauge-track"><div id="predictGauge" class="gauge-fill"></div></div>
+            <span id="predictBadge" class="risk-pill">—</span>
+            <p class="hint" id="predictExplain"></p>
+          </div>
+        </div>
       </section>
 
       <section class="panel">
@@ -91,7 +122,7 @@
       <section class="grid2">
         <article class="panel">
           <div class="panel-head">
-            <h2 id="hThreshold">🎚️ Clinical Decision Threshold &amp; Confusion Matrix</h2>
+            <h2 id="hThreshold">🎚️ Decision Threshold &amp; Confusion Matrix</h2>
             <span class="pill" id="threshVal">0.50</span>
           </div>
           <input id="threshSlider" type="range" min="0.10" max="0.90" step="0.02" value="0.50" />
@@ -108,6 +139,6 @@
       </section>
     </main>
 
-    <script src="./app.js?v=1"></script>
+    <script src="./app.js?v=2"></script>
   </body>
 </html>

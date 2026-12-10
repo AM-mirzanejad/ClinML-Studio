@@ -24,7 +24,9 @@
 
 ### ✨ Key Features
 
-- 🌐 **Interactive Zero-Server Web Studio (`EN LTR` ↔ `FA RTL`):** Run leakage-free **Stratified K-Fold Cross-Validation (`3`, `5`, `10` folds)** directly in your browser on built-in clinical datasets (`Heart Failure`, `Stroke Risk`, `Diabetes Readmission`) or **upload any custom `.csv`** and choose the binary target column.
+- 🌐 **Interactive Zero-Server Web Studio (`EN LTR` ↔ `FA RTL`):** Run leakage-free **Stratified K-Fold Cross-Validation (`3`, `5`, `10` folds)** directly in your browser on 6 built-in real-world datasets (**Heart Failure**, **Stroke Risk**, **Diabetes Readmission**, **HR Employee Churn**, **Credit Default Risk**, **Student Success**) or **upload any custom `.csv`** (and download sample CSVs).
+- 🔮 **Live What-If Single-Case Predictor:** Enter values for any individual patient, customer, employee, or student and instantly see the Champion Model's predicted probability, risk gauge, and plain-language explanation.
+- 📥 **Batch Scored CSV Export & Plain-Language Insights:** Export your dataset with `predicted_prob` and `predicted_label` columns added, plus automatic Data Health & class-imbalance insights.
 - 🤖 **Multi-Model Benchmarking (`src/clinml/models.py` & `docs/app.js`):**
   - `Logistic Regression (L2)`, `Gaussian Naive Bayes`, `Bagged Decision Stumps`, `Distance-Weighted KNN (k=7)`
   - Python CLI also auto-integrates `scikit-learn` (`RandomForestClassifier`, `GradientBoostingClassifier`) when installed.
@@ -65,7 +67,9 @@ python3 -m unittest discover -s tests -v
 
 ### ✨ ویژگی‌های کلیدی
 
-- 🌐 **داشبورد تعاملی در مرورگر (`FA RTL` ↔ `EN LTR`):** بدون نیاز به نصب هیچ ابزار اضافی، دیتاست‌های بالینی آماده (`Heart Failure`، `Stroke Risk`، `Diabetes Readmission`) را بررسی کنید یا **هر فایل `.csv` دلخواه** را آپلود و ستون هدف (`Target`) را انتخاب کنید.
+- 🌐 **داشبورد تعاملی در مرورگر (`FA RTL` ↔ `EN LTR`):** بدون نیاز به کدنویسی، روی ۶ دیتاست واقعی (**نارسایی قلبی**، **ریسک سکته**، **دیابت**، **ترک شغل منابع انسانی**، **ریسک نکول اعتبار**، **موفقیت تحصیلی دانشجویان**) آزمایش کنید یا **هر فایل `.csv` دلخواه** را آپلود و نمونه CSV دانلود کنید.
+- 🔮 **پیش‌بینی زندهٔ موردی (What-If Predictor):** مقادیر یک بیمار، مشتری، کارمند یا دانشجوی جدید را وارد کنید و در لحظه درصد احتمال، نشانگر ریسک و توضیح ساده را ببینید.
+- 📥 **خروجی CSV امتیازدهی‌شده + تحلیل ساده سلامت داده:** دریافت فایل CSV جدید همراه با ستون‌های `predicted_prob` و `predicted_label` + هشدارهای خودکار توازن داده.
 - 🧪 **اعتبارسنجی متقاطع بدون نشت داده (`3`، `5`، `10` فولد):** پیش‌پردازش استانداردسازی، پر کردن مقادیر گمشده (میانه) و One-Hot Encoding به‌صورت مجزا درون هر فولد انجام می‌شود.
 - 🤖 **مقایسه هم‌زمان ۴ مدل یادگیری ماشین:** `Logistic Regression (L2)`، `Gaussian Naive Bayes`، `Bagged Stump Ensemble` و `Distance-Weighted KNN` (و در نسخه CLI پایتون پشتیبانی خودکار از `RandomForest` و `GradientBoosting` در صورت نصب `scikit-learn`).
 - 🎚️ **اسلایدر آستانه تصمیم‌گیری بالینی (`0.10` تا `0.90`):** مشاهده لحظه‌ای ماتریس درهم‌ریختگی (`TP`، `FP`، `TN`، `FN`)، حساسیت (`Sensitivity`) و ویژگی (`Specificity`).
