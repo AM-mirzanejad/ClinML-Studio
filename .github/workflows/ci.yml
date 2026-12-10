@@ -2,12 +2,9 @@ name: CI & RepoPulse Audit
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   pull_request:
-    branches: ["main"]
-
-permissions:
-  contents: read
+    branches: [main]
 
 jobs:
   test-and-audit:
@@ -16,17 +13,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run Unit Tests
-        run: python3 -m unittest discover -s tests -v
-      - name: Run Clinical Benchmark
-        env:
-          PYTHONPATH: src
-        run: python3 -m clinml.cli benchmark --dataset heart_failure --format markdown
-      - name: RepoPulse Health Gate
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install package & run unit tests
+        run: |
+          pip install -e .
+          python3 -m unittest discover -s tests -v
+      - name: Run RepoPulse Audit
         uses: AM-mirzanejad/RepoPulse@main
         with:
-          mode: audit
           fail-under: "85"
