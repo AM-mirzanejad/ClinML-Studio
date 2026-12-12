@@ -7,6 +7,8 @@
     <img src="https://img.shields.io/badge/Bilingual-EN_LTR_%7C_FA_RTL-10B981?style=for-the-badge" alt="Bilingual" />
     <img src="https://img.shields.io/badge/Python-3.10%2B-0F294A?style=for-the-badge&logo=python&logoColor=38BDF8" alt="Python 3.10+" />
     <img src="https://img.shields.io/badge/License-MIT-0F294A?style=for-the-badge" alt="MIT" />
+    <img src="https://komarev.com/ghpvc/?username=AM-mirzanejad-ClinML-Studio&label=Repo+Views&color=0F294A&style=for-the-badge" alt="Repo Views" />
+    <a href="https://github.com/AM-mirzanejad/ClinML-Studio/graphs/traffic"><img src="https://img.shields.io/badge/Traffic-Insights-10B981?style=for-the-badge&logo=github" alt="Traffic Insights" /></a>
   </p>
   <p>
     <a href="#-english-documentation">🇺🇸 English Documentation</a> •
